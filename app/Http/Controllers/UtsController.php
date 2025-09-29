@@ -13,12 +13,6 @@ class UtsController extends Controller
      */
     public function index()
     {
-        // Anda bisa meneruskan data ke view di sini jika diperlukan
-        $data = [
-            'judul' => 'Halaman Ujian Tengah Semester',
-            'konten' => 'Selamat datang di halaman UTS Laravel Anda.'
-        ];
-
-        return view('uts.index', $data); // uts_page = nama file view
+        return view('uts.index'); // uts_page = nama file view
     }
 }
