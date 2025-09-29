@@ -9,13 +9,10 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index($number)
+    public function index()
     {
-        // Variabel $result dibuat di sini
-        $result = $number + 10; // Atau $number * 10, sesuai logika Anda.
-
-        // Variabel $result dilempar ke view menggunakan compact()
-        return view('product', compact('result'));
+        $nama = "Mahasiswa Unsika";
+        return view('produk', ['nama'=> $nama, 'alertMessage' => 'Selamat Belajar Blade', 'alertType' => 'success']);
     }
 
     /**
@@ -39,7 +36,9 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return view('barang',[
+            'isi_data' => $id
+        ]);
     }
 
     /**

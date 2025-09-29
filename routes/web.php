@@ -46,7 +46,9 @@ Route::get('/rahasia', function () {
 })->middleware(['auth', 'RoleCheck:admin']);
 
 Route::get('/product/{number}', [ProductController::class, 'index'])->middleware(['auth', 'RoleCheck:admin,owner']);
+Route::get('/produk', [ProductController::class, 'index']);
+Route::get('/route_count/{id}',[ProductController::class, 'show']);
 
-
+Route::get('/uts', [App\Http\Controllers\UtsController::class, 'index']);
 
 require __DIR__ . '/auth.php';
