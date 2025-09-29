@@ -15,4 +15,12 @@ class UtsController extends Controller
     {
         return view('uts.index'); // uts_page = nama file view
     }
+    public function showPemweb()
+    {
+        return view('uts.pemweb');  
+    }
+    public function showDatabase()
+    {
+        return view('uts.database'); 
+    }
 }

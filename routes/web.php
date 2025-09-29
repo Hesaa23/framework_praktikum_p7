@@ -49,6 +49,13 @@ Route::get('/product/{number}', [ProductController::class, 'index'])->middleware
 Route::get('/produk', [ProductController::class, 'index']);
 Route::get('/route_count/{id}',[ProductController::class, 'show']);
 
+// section uts
+
+// Route Halaman Utama UTS
 Route::get('/uts', [App\Http\Controllers\UtsController::class, 'index']);
+// Route Menu Pemrograman Web
+Route::get('/uts/pemweb', [App\Http\Controllers\UtsController::class, 'showPemweb']);
+// Route Menu Database
+Route::get('/uts/database', [App\Http\Controllers\UtsController::class, 'showDatabase']);
 
 require __DIR__ . '/auth.php';
