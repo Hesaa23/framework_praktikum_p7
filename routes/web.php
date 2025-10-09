@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\UtsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -52,10 +53,10 @@ Route::get('/route_count/{id}',[ProductController::class, 'show']);
 // section uts
 
 // Route Halaman Utama UTS
-Route::get('/uts', [App\Http\Controllers\UtsController::class, 'index']);
+Route::get('/uts', [UtsController::class, 'index']);
 // Route Menu Pemrograman Web
-Route::get('/uts/pemweb', [App\Http\Controllers\UtsController::class, 'showPemweb']);
+Route::get('/uts/pemweb', [UtsController::class, 'showPemweb']);
 // Route Menu Database
-Route::get('/uts/database', [App\Http\Controllers\UtsController::class, 'showDatabase']);
+Route::get('/uts/database', [UtsController::class, 'showDatabase']);
 
 require __DIR__ . '/auth.php';
