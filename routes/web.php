@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UtsController;
+use App\Http\Controllers\ProdukController;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,8 +47,12 @@ Route::get('/rahasia', function () {
     return "Halaman ini rahasia";
 })->middleware(['auth', 'RoleCheck:admin']);
 
-Route::get('/product/{number}', [ProductController::class, 'index'])->middleware(['auth', 'RoleCheck:admin,owner']);
-Route::get('/produk', [ProductController::class, 'index']);
+Route::resource('product', ProductController::class);
+Route::post('/product', [ProductController::class, 'store'])->name("product-store");
+Route::get('/product/create', [ProductController::class, 'create'])->name("product-create");
+
+// Route::get('/product/{number}', [ProductController::class, 'index'])->middleware(['auth', 'RoleCheck:admin,owner']);
+// Route::get('/produk', [ProductController::class, 'index']);
 Route::get('/route_count/{id}',[ProductController::class, 'show']);
 
 // section uts
@@ -58,5 +63,8 @@ Route::get('/uts', [UtsController::class, 'index']);
 Route::get('/uts/pemweb', [UtsController::class, 'showPemweb']);
 // Route Menu Database
 Route::get('/uts/database', [UtsController::class, 'showDatabase']);
+
+// Route Prak 5
+Route::get('produk/{nilai}', [ProdukController::class, 'show']);
 
 require __DIR__ . '/auth.php';

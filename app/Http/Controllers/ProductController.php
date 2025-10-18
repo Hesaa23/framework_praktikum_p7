@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Product;
 
 class ProductController extends Controller
 {
@@ -11,8 +12,8 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $nama = "Mahasiswa Unsika";
-        return view('produk', ['nama'=> $nama, 'alertMessage' => 'Selamat Belajar Blade', 'alertType' => 'success']);
+        $product = Product::all();
+        return view('master-data.product-master.index', compact('product'));
     }
 
     /**
@@ -20,7 +21,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //
+        return view('master-data.product-master.create-product');
     }
 
     /**
@@ -28,7 +29,18 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validasi_data = $request->validate([
+            'product_name' => 'required|string|max:255',
+            'unit' => 'required|string|max:100',
+            'type' => 'required|string|max:100',
+            'information' => 'nullable|string',
+            'qty' => 'required|integer',
+            'producer' => 'required|string|max:255',
+        ]);
+
+        // Proses simpan data ke dalam database
+        Product::create($validasi_data);
+        return redirect()->back()->with('success', 'Product created successfully.');
     }
 
     /**
@@ -44,24 +56,42 @@ class ProductController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Product $product)
     {
-        //
+        return view('master-data.product-master.edit', compact('product'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Product $product)
     {
-        //
+        // 1. Validasi data
+        $validasi_data = $request->validate([
+            'product_name' => 'required|string|max:255',
+            'unit' => 'required|string|max:100',
+            'type' => 'required|string|max:100',
+            'information' => 'nullable|string',
+            'qty' => 'required|integer',
+            'producer' => 'required|string|max:255',
+        ]);
+
+        // 2. Proses update data
+        $product->update($validasi_data);
+        
+        // 3. Redirect dengan pesan sukses
+        return redirect()->route('product.index')->with('success', 'Product updated successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Product $product)
     {
-        //
+        // Hapus produk
+        $product->delete();
+        
+        // Redirect dengan pesan sukses
+        return redirect()->route('product.index')->with('success', 'Product deleted successfully.');
     }
 }
